@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDF Sport. Formats et concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bleu: #001A70;
+    --bleu-mid: #1057C8;
+    --orange: #FF861D;
+    --blanc: #FFFFFF;
+    --gris: #F4F4F4;
+    --gris-mid: #E0E0E0;
+    --gris-dark: #666666;
+    --text: #111111;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F0F2F8;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .header {
+    background: var(--bleu);
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    right: -100px;
+    top: -100px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    border: 60px solid rgba(255,134,29,0.15);
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    right: 100px;
+    bottom: -80px;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 40px solid rgba(255,134,29,0.08);
+  }
+
+  .header-left h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--blanc);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .header-left h1 span { color: var(--orange); }
+
+  .header-left p {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    margin-top: 8px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-piliers {
+    background: var(--bleu-mid);
+    display: flex;
+    padding: 0 60px;
+  }
+
+  .nav-piliers a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 24px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .nav-piliers a:hover, .nav-piliers a.active {
+    color: white;
+    border-bottom-color: var(--orange);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 60px;
+  }
+
+  .pilier-section { margin-bottom: 60px; }
+
+  .pilier-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--bleu);
+  }
+
+  .pilier-number {
+    background: var(--bleu);
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .pilier-number.orange { background: var(--orange); }
+
+  .pilier-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--bleu);
+    letter-spacing: 1px;
+  }
+
+  .pilier-subtitle {
+    font-size: 13px;
+    color: var(--gris-dark);
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  .timing-section { margin-bottom: 40px; }
+
+  .timing-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bleu);
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    padding: 8px 20px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+
+  .timing-label.pendant { background: var(--orange); }
+  .timing-label.apres { background: #C8102E; }
+  .timing-label.inter { background: #2E7D32; }
+
+  .timing-label .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.6;
+  }
+
+  .concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .concept-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid var(--gris-mid);
+  }
+
+  .concept-card.full-width { grid-column: span 2; }
+
+  .concept-card-header {
+    background: var(--bleu);
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .concept-card-header.pendant { background: var(--orange); }
+  .concept-card-header.apres { background: #C8102E; }
+  .concept-card-header.inter { background: #2E7D32; }
+
+  .concept-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: white;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  .concept-badges {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .badge-format {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .badge-tournage {
+    background: rgba(0,0,0,0.25);
+    color: white;
+  }
+
+  .concept-card-body { padding: 20px; }
+
+  .concept-description {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .assets-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--gris-mid);
+  }
+
+  .asset-tag {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .asset-tag.photo { background: #E3F2FD; color: #1565C0; }
+  .asset-tag.video { background: #FCE4EC; color: #C62828; }
+  .asset-tag.ugc { background: #E8F5E9; color: #2E7D32; }
+  .asset-tag.crea { background: #FFF3E0; color: #E65100; }
+  .asset-tag.son { background: #E0F2F1; color: #00695C; }
+  .asset-tag.data { background: #E8EAF6; color: #283593; }
+  .asset-tag.tournage { background: #FCE4EC; color: #B71C1C; }
+
+  .slides-section { margin-top: 0; }
+
+  .slides-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gris-dark);
+    margin-bottom: 10px;
+  }
+
+  .slides-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .slides-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    color: #444;
+    line-height: 1.4;
+  }
+
+  .slide-num {
+    background: var(--bleu);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .caption-box {
+    background: var(--gris);
+    border-left: 3px solid var(--bleu);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin-top: 14px;
+  }
+
+  .caption-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gris-dark);
+    margin-bottom: 4px;
+  }
+
+  .caption-text {
+    font-size: 12px;
+    color: #333;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .ton-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    margin-bottom: 12px;
+  }
+
+  .ton-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gris-dark);
+    white-space: nowrap;
+  }
+
+  .ton-text {
+    font-size: 12px;
+    color: var(--bleu);
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .separator {
+    height: 4px;
+    background: linear-gradient(90deg, var(--bleu) 0%, var(--bleu-mid) 50%, var(--orange) 100%);
+    margin: 60px 0 40px;
+  }
+
+  .platform-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .platform-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  .platform-insta { background: #E1306C; color: white; }
+  .platform-x { background: #000; color: white; }
+
+  .footer {
+    background: var(--bleu);
+    padding: 30px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 60px;
+  }
+
+  .footer-left {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: white;
+    letter-spacing: 2px;
+  }
+
+  .footer-left span { color: var(--orange); }
+
+  .footer-right {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  @media (max-width: 900px) {
+    .concepts-grid { grid-template-columns: 1fr; }
+    .concept-card.full-width { grid-column: span 1; }
+    .header { padding: 30px; }
+    .container { padding: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>EDF <span>SPORT</span></h1>
+    <p>Formats et concepts</p>
+  </div>
+</div>
+
+<div class="nav-piliers">
+  <a href="#avant" class="active">Avant la compétition</a>
+  <a href="#pendant">Pendant la compétition</a>
+  <a href="#apres">Après la compétition</a>
+  <a href="#inter">Entre les arcs</a>
+</div>
+
+<div class="container">
+
+  <!-- ==================== AVANT ==================== -->
+  <div class="pilier-section" id="avant">
+
+    <div class="pilier-header">
+      <div class="pilier-number">1</div>
+      <div>
+        <div class="pilier-title">Avant la compétition</div>
+        <div class="pilier-subtitle">Créer de l'anticipation, de l'attachement à l'athlète, donner envie de suivre la suite.</div>
+      </div>
+    </div>
+
+    <div class="timing-section">
+      <div class="timing-label"><div class="dot"></div>AVANT</div>
+
+      <div class="concepts-grid">
+
+        <div class="concept-card">
+          <div class="concept-card-header">
+            <div class="concept-name">"Le jour d'avant"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Vidéo / Reel</span>
+              <span class="badge badge-tournage">Tournage requis</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">On suit l'athlète dans les 24h qui précèdent la compétition. Pas l'entraînement, pas la performance. Ce qu'il mange, comment il dort, ses rituels, ses silences, ses petites manies. La caméra capte l'état mental d'un sportif de haut niveau la veille du grand soir. Ce qu'on ne voit jamais parce que personne n'ose filmer l'attente. Format cinématographique et esthétique, monté avec une attention particulière aux détails visuels et sonores.</p>
+            <div class="assets-row">
+              <span class="asset-tag tournage">🎬 Tournage immersion</span>
+              <span class="asset-tag video">🎥 Rush vidéo</span>
+              <span class="asset-tag son">🎙️ Son ambiant</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Cinématographique, intime, contemplatif. Qualité image et son au maximum.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Déroulé</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>Tournage en immersion totale dans le quotidien de l'athlète la veille</li>
+                <li><span class="slide-num">2</span>Montage court et rythmé : 60 à 90 secondes</li>
+                <li><span class="slide-num">3</span>La musique et le son ambiant font tout le travail narratif</li>
+                <li><span class="slide-num">4</span>Se termine sur l'athlète qui part pour la compétition</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"Demain tout commence. Ce soir, on était là. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-header">
+            <div class="concept-name">"La conf de presse"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Vidéo / Reel</span>
+              <span class="badge badge-tournage">Tournage requis</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">L'athlète est installé comme en vraie conférence de presse. Micro devant lui, fond neutre, posture sérieuse. Mais les questions qui arrivent sont celles de la communauté, collectées en amont via les stories EDF Sport. Décalées, directes, drôles, inattendues. L'athlète répond sans filtre, en une prise, sans préparation. Le décalage entre le cadre ultra sérieux et le contenu inattendu des questions crée des moments authentiques qu'on ne peut pas scripter.</p>
+            <div class="assets-row">
+              <span class="asset-tag tournage">🎬 Tournage sur l'event</span>
+              <span class="asset-tag video">🎥 Rush vidéo</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Brut, spontané, attachant. Encore mieux si c'est tourné sur le vif, pas en studio.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Déroulé</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>En amont : collecte des questions de la communauté via les stories</li>
+                <li><span class="slide-num">2</span>Sur l'event : l'athlète découvre les questions en direct, répond sans préparation</li>
+                <li><span class="slide-num">3</span>Montage : les meilleures réponses enchaînées, 60 à 90 secondes</li>
+                <li><span class="slide-num">4</span>Déclinable sur tous les sports du Team EDF</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"On a donné le micro à la communauté. Il a répondu à tout. Sans filtre. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card full-width">
+          <div class="concept-card-header">
+            <div class="concept-name">"Hors catégorie" / "Mon adversaire imaginaire"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Vidéo / Reel</span>
+              <span class="badge badge-tournage">Tournage requis</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">On demande à l'athlète de désigner son adversaire imaginaire. Pas un concurrent dans sa discipline. Un personnage fictif, une célébrité, une star de cinéma, un chanteur, quelqu'un qui n'a absolument rien à voir avec son sport. Quelqu'un qu'il imaginerait redoutablement doué face à lui, ou au contraire quelqu'un qu'il est sûr d'écraser. Le format sort complètement du cadre sport classique et parle à une audience bien au-delà des fans de la discipline. C'est le format qu'on partage à ses amis parce qu'on n'aurait jamais imaginé entendre ça de la bouche d'un athlète de haut niveau.</p>
+            <div class="assets-row">
+              <span class="asset-tag tournage">🎬 Tournage</span>
+              <span class="asset-tag video">🎥 Rush vidéo</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Décalé, fun, spontané. L'athlète qui se lâche et qui surprend.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Déroulé</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>Tournage simple : l'athlète face caméra, question posée à brûle-pourpoint</li>
+                <li><span class="slide-num">2</span>Il justifie son choix : pourquoi cette personne, ce qu'il imagine de ce face à face, qui gagnerait</li>
+                <li><span class="slide-num">3</span>Montage court et dynamique : 30 à 60 secondes</li>
+                <li><span class="slide-num">4</span>Déclinable sur tous les athlètes du Team EDF, chaque réponse sera radicalement différente</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"On lui a demandé qui il voudrait affronter en dehors de sa discipline. Sa réponse on l'avait pas vue venir. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="separator"></div>
+
+  <!-- ==================== PENDANT ==================== -->
+  <div class="pilier-section" id="pendant">
+
+    <div class="pilier-header">
+      <div class="pilier-number orange">2</div>
+      <div>
+        <div class="pilier-title">Pendant la compétition</div>
+        <div class="pilier-subtitle">Créer une connexion en temps réel entre la communauté et l'athlète, sans images de compétition.</div>
+      </div>
+    </div>
+
+    <div class="timing-section">
+      <div class="timing-label pendant"><div class="dot"></div>PENDANT</div>
+
+      <div class="concepts-grid">
+
+        <div class="concept-card">
+          <div class="concept-card-header pendant">
+            <div class="concept-name">"Le chiffre qui change tout"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Post fixe</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Pendant la compétition, EDF publie UN chiffre qui recontextualise ce qu'on est en train de vivre. Pas le classement, pas le score. Un chiffre qui raconte l'exploit autrement, qui met en perspective le chemin parcouru. Le format fonctionne sans aucune image de compétition. C'est la typographie et le chiffre qui font tout le travail émotionnel.</p>
+            <div class="assets-row">
+              <span class="asset-tag photo">📷 Photos athlète en préparation</span>
+              <span class="asset-tag crea">🎨 Créa</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Fort, sobre, émotionnel. Le chiffre parle, le visuel amplifie.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Exemples de contenu</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">Ex</span>"Il y a 4 ans il finissait 23e. Aujourd'hui il est en finale."</li>
+                <li><span class="slide-num">Ex</span>"14 ans d'entraînement pour ces 58 secondes."</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"Ce chiffre résume tout ce qu'on ne voit pas. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-header pendant">
+            <div class="concept-name">"Le silence avant"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Post fixe</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Post fixe publié dans les secondes qui précèdent le départ de l'athlète. Une photo de lui dans sa bulle, les yeux fermés ou le regard perdu. Aucun texte sauf l'heure exacte. Pas d'explication, pas de contexte superflu. La communauté sait ce qui se passe à ce moment précis sans qu'on ait besoin de le dire.</p>
+            <div class="assets-row">
+              <span class="asset-tag photo">📷 Photos athlète en préparation</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Épuré, tendu, contemplatif. Le silence éditorial est le message.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Exemple de contenu</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">Ex</span>Photo de l'athlète dans sa bulle + "14h32." Rien d'autre.</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-header pendant">
+            <div class="concept-name">"Le moment exact"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Post fixe</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Post fixe publié pile au moment où l'athlète entre en compétition. Pas de résultat, pas de score. Juste la confirmation que ça se passe maintenant, en ce moment, pendant que tu lis ce post. Crée une connexion en temps réel entre la communauté et l'athlète sans aucune image de l'épreuve.</p>
+            <div class="assets-row">
+              <span class="asset-tag photo">📷 Photos athlète en préparation</span>
+              <span class="asset-tag crea">🎨 Créa</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Direct, sobre, immersif. On est avec lui sans le voir.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Exemple de contenu</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">Ex</span>"En ce moment même, il est là." + heure + lieu</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"En ce moment même. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-header pendant">
+            <div class="concept-name">"Le moment"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Post fixe</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Quand l'exploit arrive, EDF ne montre pas l'épreuve. Elle montre les visages. Les supporters, le staff, les coéquipiers captés à l'instant T, au moment exact où ça se passe. La réaction brute, non filtrée, impossible à fabriquer. Ce contenu ne peut pas être scripté, il faut juste être là pour le capter. C'est souvent plus fort que l'image de la performance elle-même.</p>
+            <div class="assets-row">
+              <span class="asset-tag ugc">📱 Photos/vidéos UGC supporters et staff</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Brut, authentique, viscéral. L'émotion pure sans filtre.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Exemple de contenu</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">Ex</span>Photo du staff qui explose de joie en bord de piste au moment du chrono</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"Ce visage. Ce moment. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="separator"></div>
+
+  <!-- ==================== APRÈS ==================== -->
+  <div class="pilier-section" id="apres">
+
+    <div class="pilier-header">
+      <div class="pilier-number" style="background:#C8102E;">3</div>
+      <div>
+        <div class="pilier-title">Après la compétition</div>
+        <div class="pilier-subtitle">Célébrer, contextualiser, créer de l'attachement durable à l'athlète et à sa discipline.</div>
+      </div>
+    </div>
+
+    <div class="timing-section">
+      <div class="timing-label apres"><div class="dot"></div>APRÈS</div>
+
+      <div class="concepts-grid">
+
+        <div class="concept-card">
+          <div class="concept-card-header apres">
+            <div class="concept-name">"Verdict"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Vidéo / Reel</span>
+              <span class="badge badge-tournage">Tournage avant requis</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">L'athlète fait son pronostic avant la compétition lors du tournage mensuel. On monte ce pronostic avec les images de la performance, et on termine sur sa réaction à chaud en découvrant si son pronostic était juste ou non. La boucle narrative est parfaite : début, milieu, fin. La réaction à chaud après la compétition peut être filmée par l'athlète lui-même en mode selfie, depuis n'importe où. Pas besoin de tournage dédié pour cette partie. C'est même mieux si c'est brut et spontané.</p>
+            <div class="assets-row">
+              <span class="asset-tag tournage">🎬 Rush tournage avant</span>
+              <span class="asset-tag video">🎥 Selfie athlète après</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Authentique, suspense, humain. Révèle autant la personnalité que la performance.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Déroulé</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>Lors du tournage avant : l'athlète énonce son pronostic face caméra</li>
+                <li><span class="slide-num">2</span>Pendant la compétition : captation ou récupération des images de la performance</li>
+                <li><span class="slide-num">3</span>Après : réaction selfie filmée par l'athlète lui-même, en mode brut</li>
+                <li><span class="slide-num">4</span>Montage en trois temps : pronostic, performance, verdict</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"Il avait dit ça avant. Voilà ce qui s'est passé. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-header apres">
+            <div class="concept-name">"Le bruit de..."</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Vidéo / Reel</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Son brut de la compétition, aucun commentaire, aucune musique ajoutée. Le bruit d'une piscine olympique, d'une piste de ski, d'un vélodrome. Des sons qu'on n'entend jamais parce que les médias les couvrent toujours de commentaires. Adapté à chaque sport du Team EDF, le nom change à chaque fois. "Le bruit de la piscine." "Le bruit de la piste." Immersif, sensoriel, territoire vierge.</p>
+            <div class="assets-row">
+              <span class="asset-tag son">🎙️ Rush sonore haute qualité sur site</span>
+              <span class="asset-tag video">🎥 Plans de détail</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Brut, sensoriel, contemplatif. Le silence éditorial est le message.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Déroulé</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>Captation sonore haute qualité sur site pendant ou après la compétition</li>
+                <li><span class="slide-num">2</span>Plans de détail uniquement, aucune image de compétition</li>
+                <li><span class="slide-num">3</span>Sous-titres minimalistes pour identifier chaque son</li>
+                <li><span class="slide-num">4</span>Durée : 20 à 30 secondes</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"Le bruit de la piscine. Rien d'autre. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-header apres">
+            <div class="concept-name">"POV :"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Vidéo / Reel</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Le même événement vécu depuis des angles radicalement différents. POV supporteur dans les tribunes, POV athlète dans les coulisses, POV team sur le bord de piste, POV coach au moment du résultat. Format immersif et natif, déclinable à l'infini selon le point de vue choisi. On vit l'événement de l'intérieur, pas depuis l'extérieur.</p>
+            <div class="assets-row">
+              <span class="asset-tag video">🎥 Rush vidéo selon le POV choisi</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Immersif, brut, authentique. On ne regarde pas, on vit.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Déroulé</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>Un POV par publication, angle clairement annoncé dès la première seconde</li>
+                <li><span class="slide-num">2</span>Filmé caméra subjective, au plus proche de l'action</li>
+                <li><span class="slide-num">3</span>Durée : 30 à 60 secondes</li>
+                <li><span class="slide-num">4</span>Le nom change selon l'angle : "POV : athlète", "POV : coach", "POV : supporter"</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"POV : tu viens de gagner. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-header apres">
+            <div class="concept-name">"Ils étaient là"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Carrousel</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Carrousel de photos de supporters captées pendant l'événement. Leurs visages, leurs réactions, leurs émotions au moment de la performance. Pas de commentaire analytique, pas de résultat mis en avant. Juste les gens qui étaient là, qui ont vécu ça, qui faisaient partie de l'histoire sans être sur le podium. Inclusif sans parler à leur place.</p>
+            <div class="assets-row">
+              <span class="asset-tag photo">📷 Photos supporters sur site</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Chaleureux, sincère, inclusif.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Exemple slide par slide</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>Cover : "Ils étaient là." + nom de la compétition</li>
+                <li><span class="slide-num">2-6</span>Une photo par slide : un visage, une réaction, un moment capté dans les tribunes</li>
+                <li><span class="slide-num">7</span>Vue d'ensemble des tribunes : "Merci d'avoir été là. 🔵"</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"Ils ont fait le déplacement. Ils étaient là. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-header apres">
+            <div class="concept-name">"Le récap"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Carrousel</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Carrousel qui retrace toute la compétition de façon visuelle et chronologique. Une timeline graphique structure le récit et permet de se repérer dans le temps. Chaque slide est reliée à la suivante visuellement, créant un fil narratif continu qu'on a envie de suivre jusqu'au bout. Le graphisme est travaillé, les données sont intégrées dans la mise en page, chaque moment clé a sa place dans la chronologie.</p>
+            <div class="assets-row">
+              <span class="asset-tag photo">📷 Photos compétition</span>
+              <span class="asset-tag crea">🎨 Créa graphisme</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Narratif, visuel, structuré. On retrace une histoire, pas on liste des résultats.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Exemple slide par slide</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>Cover : nom de la compétition, date, lieu</li>
+                <li><span class="slide-num">2-5</span>Les moments clés dans l'ordre chronologique, chaque slide ancrée dans la timeline</li>
+                <li><span class="slide-num">6</span>Le résultat final mis en perspective avec le parcours</li>
+                <li><span class="slide-num">7</span>"La suite. 🔵" : ce qui vient après, la prochaine échéance</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"Tout ce qui s'est passé. Dans l'ordre. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-header apres">
+            <div class="concept-name">"La fiche"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Post fixe</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Une fiche de personnage de jeu vidéo appliquée à un vrai athlète. Ses stats, ses skills, ses points de vie accumulés au fil de sa carrière, et sa performance du jour qui vient s'ajouter à la fiche. Chaque sport a ses propres métriques donc la fiche est complètement différente d'un athlète à l'autre. Visuel, original, partageable. Valorise le parcours autant que la performance du jour.</p>
+            <div class="assets-row">
+              <span class="asset-tag photo">📷 Photos athlète</span>
+              <span class="asset-tag crea">🎨 Créa graphisme</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Décalé, visuel, accessible. Le jeu vidéo comme langage universel pour raconter une carrière.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Exemple de contenu</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>Nom de l'athlète, sport, niveau</li>
+                <li><span class="slide-num">2</span>Ses skills principaux jaugés visuellement : vitesse, endurance, technique, mental</li>
+                <li><span class="slide-num">3</span>Sa performance du jour ajoutée comme un "nouveau record débloqué"</li>
+                <li><span class="slide-num">4</span>Son palmarès listé comme des "succès débloqués"</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"Nouveau niveau débloqué. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="separator"></div>
+
+  <!-- ==================== ENTRE LES ARCS ==================== -->
+  <div class="pilier-section" id="inter">
+
+    <div class="pilier-header">
+      <div class="pilier-number" style="background:#2E7D32;">4</div>
+      <div>
+        <div class="pilier-title">Entre les arcs</div>
+        <div class="pilier-subtitle">Maintenir le lien avec la communauté entre deux compétitions. Engager, éduquer, faire vibrer.</div>
+      </div>
+    </div>
+
+    <div class="timing-section">
+      <div class="timing-label inter"><div class="dot"></div>INTER-COMPÉTITION</div>
+
+      <div class="concepts-grid">
+
+        <div class="concept-card">
+          <div class="concept-card-header inter">
+            <div class="concept-name">"Le prochain sur la liste"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Post fixe</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Focus sur LA prochaine compétition à venir. Pas un calendrier froid. Une mise en scène de ce qui se joue, ce que ça représente pour l'athlète, pourquoi cette compétition compte plus que les autres. Crée de l'anticipation entre deux arcs narratifs et maintient le lien émotionnel avec la communauté même quand il ne se passe rien en compétition.</p>
+            <div class="assets-row">
+              <span class="asset-tag photo">📷 Photos athlète</span>
+              <span class="asset-tag crea">🎨 Créa</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Anticipation, engagement, narratif. On installe le prochain chapitre.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Exemple de contenu</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>Photo de l'athlète en préparation</li>
+                <li><span class="slide-num">2</span>Nom de la compétition, date, lieu</li>
+                <li><span class="slide-num">3</span>Une phrase qui explique ce que cette compétition représente pour lui</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"La prochaine sur la liste. Et elle compte. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-header inter">
+            <div class="concept-name">"Sans caméra"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Post fixe</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Post fixe sur ce que font les athlètes du Team EDF pendant la trêve. Pas des images de compétition. Des images d'entraînement, de préparation, de travail invisible. Le message : pendant que tout le monde se repose, eux continuent. Ce format valorise l'effort quotidien et crée de l'attachement à l'athlète au-delà de ses résultats.</p>
+            <div class="assets-row">
+              <span class="asset-tag photo">📷 Photos entraînement</span>
+              <span class="asset-tag crea">🎨 Créa</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Sobre, authentique, respectueux. Le travail invisible rendu visible.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Exemple de contenu</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>Photo brute d'entraînement</li>
+                <li><span class="slide-num">2</span>Une donnée sur ce qui a été accompli cette semaine</li>
+                <li><span class="slide-num">3</span>Pas de mise en scène, pas de graphisme élaboré</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"Pas de compétition cette semaine. Mais le travail, lui, ne s'arrête pas. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-header inter">
+            <div class="concept-name">"Devine le sport"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Post fixe</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Un indice visuel ou une stat mystère liée à un sport du Team EDF. La communauté doit deviner de quel sport il s'agit avant la révélation en commentaire ou en story. Simple, rapide, engageant. Éduque sur les disciplines méconnues sans que ça ressemble à de la pédagogie. Les vrais fans se révèlent, les néophytes découvrent.</p>
+            <div class="assets-row">
+              <span class="asset-tag photo">📷 Photos ou visuels liés aux disciplines</span>
+              <span class="asset-tag crea">🎨 Créa</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Ludique, accessible, éducatif sans en avoir l'air.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Exemple de contenu</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>Un détail visuel du sport sans que ce soit identifiable au premier coup d'oeil</li>
+                <li><span class="slide-num">2</span>"Tu reconnais ce sport ? Réponds en commentaire."</li>
+                <li><span class="slide-num">3</span>Révélation en story le lendemain avec les stats de participation</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"Un indice. Un sport. Tu le reconnais ? 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-header inter">
+            <div class="concept-name">"Le défi impossible"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Post fixe</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Deux performances réelles d'athlètes du Team EDF mises en opposition. La communauté vote pour celle qu'elle pense être la plus accessible à réaliser. Valorise les performances, éduque sur les disciplines et engage massivement parce que tout le monde a un avis, même sans connaître le sport.</p>
+            <div class="assets-row">
+              <span class="asset-tag photo">📷 Photos athlètes</span>
+              <span class="asset-tag crea">🎨 Créa</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Décalé, fun, challengeant. On sait tous qu'on va perdre mais on vote quand même.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Exemple de contenu</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>Deux performances réelles côte à côte</li>
+                <li><span class="slide-num">2</span>"Laquelle tu tentes ?" en grand</li>
+                <li><span class="slide-num">3</span>Sondage en story ou vote en commentaire</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"Deux défis impossibles. Tu choisis lequel ? 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-header inter">
+            <div class="concept-name">"Vrai ou faux ?"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Post fixe</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Une affirmation sur un athlète du Team EDF ou sur sa discipline. Vraie ou inventée — la communauté répond avant la révélation. Certaines semblent impossibles et sont vraies, d'autres semblent évidentes et sont fausses. Les fans hardcore se révèlent en commentaire, les néophytes découvrent des faits qu'ils n'auraient jamais imaginés.</p>
+            <div class="assets-row">
+              <span class="asset-tag crea">🎨 Créa</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Joueur, surprenant, éducatif. Le format qui fait dire "ah bon vraiment ?"</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Exemple de contenu</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>Affirmation en grand sur le visuel</li>
+                <li><span class="slide-num">2</span>"Vrai ou faux ? Réponds avant qu'on révèle."</li>
+                <li><span class="slide-num">3</span>Révélation en story ou en commentaire épinglé</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"Vrai ou faux ? Réfléchis bien avant de répondre. 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-header inter">
+            <div class="concept-name">"C'est qui ?"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Post fixe</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">Une photo floue, un détail, une silhouette d'un athlète du Team EDF. La communauté doit deviner qui c'est. Plus facile que ça en a l'air ou plus dur qu'on croit selon l'indice choisi. Les fans hardcore se révèlent en commentaire, les autres découvrent les athlètes du Team EDF qu'ils ne connaissaient pas encore.</p>
+            <div class="assets-row">
+              <span class="asset-tag photo">📷 Photos athlètes floutées ou recadrées</span>
+              <span class="asset-tag crea">🎨 Créa</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Ludique, simple, fédérateur. Le format le plus accessible pour toucher une audience non initiée.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Exemple de contenu</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>Photo recadrée ou floutée de l'athlète</li>
+                <li><span class="slide-num">2</span>"C'est qui ? Réponds en commentaire."</li>
+                <li><span class="slide-num">3</span>Révélation en story le lendemain</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"Tu le reconnais ? 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-card full-width">
+          <div class="concept-card-header inter">
+            <div class="concept-name">"Le quiz du champion"</div>
+            <div class="concept-badges">
+              <span class="badge badge-format">Post fixe</span>
+            </div>
+          </div>
+          <div class="concept-card-body">
+            <p class="concept-description">3 questions sur la discipline du mois. Une facile, une moyenne, une que même les fans avancés ratent. La communauté répond en commentaire, l'athlète lui-même donne le verdict en story le lendemain. Le format crée un rendez-vous récurrent et positionne EDF comme une source d'éducation sportive fun et accessible.</p>
+            <div class="assets-row">
+              <span class="asset-tag crea">🎨 Créa</span>
+              <span class="asset-tag photo">📷 Photos athlète</span>
+            </div>
+            <div class="ton-box">
+              <span class="ton-label">Ton</span>
+              <span class="ton-text">Fun, éducatif, communautaire. Le quiz qui donne envie de revenir le lendemain.</span>
+            </div>
+            <div class="slides-section">
+              <div class="slides-title">Exemple de contenu</div>
+              <ul class="slides-list">
+                <li><span class="slide-num">1</span>3 questions sur le visuel, niveau de difficulté indiqué</li>
+                <li><span class="slide-num">2</span>"Réponds en commentaire. L'athlète vous donne le verdict demain."</li>
+                <li><span class="slide-num">3</span>Story le lendemain avec l'athlète qui révèle les réponses</li>
+              </ul>
+            </div>
+            <div class="caption-box">
+              <div class="caption-label">Exemple caption</div>
+              <div class="caption-text">"3 questions. Tu fais combien sur 3 ? 🔵"</div>
+            </div>
+            <div class="platform-row">
+              <span class="platform-tag platform-insta">Instagram</span>
+              <span class="platform-tag platform-x">X</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-left">EDF <span>SPORT</span>. Formats et concepts</div>
+  <div class="footer-right">2026</div>
+</div>
+
+</body>
+</html>
